@@ -272,10 +272,6 @@ export default function App() {
             <h1>{tab === 'Overview' ? `${greeting}, Sharon.` : tab}</h1>
             <p>Your financial world, thoughtfully connected.</p>
           </div>
-          {tab === 'Overview' && <div className="dashboard-account-links">
-            <button type="button" onClick={() => setNote('New account registration is not connected yet. This is a demonstration dashboard.')}>Create an account <ArrowUpRight /></button>
-            <button type="button" onClick={() => setNote('Password recovery is not connected yet. Please use your current sign-in details.')}>Forgot password? <ArrowUpRight /></button>
-          </div>}
           {note && <div className="notice"><span><b>Noble notification</b><br />{note}</span><button aria-label="Dismiss notification" onClick={() => setNote('')}><X /></button></div>}
           {tab === 'Overview' && <>
           <div className="grid">
@@ -366,10 +362,6 @@ export default function App() {
                   </b>
                 </div>
               ))}
-              <p className="disclaimer">
-                Archive entries are illustrative sample records, not verified
-                bank statements.
-              </p>
             </section>
             <section className="accounts">
               <h2>Your accounts</h2>
