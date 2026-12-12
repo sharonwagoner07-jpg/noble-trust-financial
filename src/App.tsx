@@ -169,14 +169,14 @@ export default function App() {
               <p>Enter your email address and password to continue.</p>
             </div>
             <div className="auth-cards">
-              <form className="auth-card demo-login-form" autoComplete="off" onSubmit={event => { event.preventDefault(); signIn(); }}>
+              <form className="auth-card demo-login-form" autoComplete="on" onSubmit={event => { event.preventDefault(); signIn(); }}>
                 <div className="auth-icon"><ShieldCheck /></div>
                 <h3>Client sign in</h3>
                 <label>Email address
-                  <input type="email" autoComplete="new-password" name="noble-client-id" required value={emailInput} onChange={event => setEmailInput(event.target.value)} placeholder="Enter your email address" />
+                  <input type="email" autoComplete="username" name="email" id="email" required value={emailInput} onChange={event => setEmailInput(event.target.value)} placeholder="Enter your email address" />
                 </label>
                 <label>Password
-                  <input type="password" autoComplete="new-password" required value={passwordInput} onChange={event => setPasswordInput(event.target.value)} placeholder="" />
+                  <input type="password" autoComplete="current-password" name="password" id="password" required value={passwordInput} onChange={event => setPasswordInput(event.target.value)} placeholder="" />
                 </label>
                 <button type="button" className="forgot-link" onClick={() => setAuthNotice('Password reset is not connected yet. Please continue using your current sign-in details.')}>Forgot password?</button>
                 <button type="submit" disabled={busy || !emailInput || !passwordInput}>{busy ? 'Checking details…' : 'Sign in'} <ArrowUpRight /></button>
