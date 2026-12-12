@@ -16,34 +16,21 @@ import {
   CreditCard,
   Building2,
 } from 'lucide-react';
-const merchants = [
-  ['James', 'Person-to-person sample'],
-  ['Mike', 'Person-to-person sample'],
-  ['Wells Fargo', 'Financial services'],
-  ['iTunes Card', 'Digital gift card'],
-  ['Bank of America', 'Financial services'],
-  ['Molly Electronics', 'Electronics'],
-] as const;
 const history = [
-  ['Feb 2026', 'James', 'Person-to-person sample', 2840],
-  ['Jan 2026', 'Mike', 'Person-to-person sample', -18.99],
-  ...Array.from({ length: 15 }, (_, index) => {
-    const year = 2025 - index;
-    return merchants.map(([name, category], merchantIndex) => [
-      ['Dec', 'Oct', 'Aug', 'Jun', 'Apr', 'Feb'][merchantIndex] + ' ' + year,
-      name,
-      category,
-      merchantIndex % 2 === 0 ? 1250 + index * 18 + merchantIndex * 35 : -(48.6 + index * 4 + merchantIndex * 12),
-    ]);
-  }).flat(),
-  ...Array.from({ length: 5 }, (_, index) => {
-    const year = 2015 - index;
-    return [
-      ['Dec ' + year, 'Walmart', 'Shopping', 1800 + index * 90],
-      ['Jun ' + year, 'Uber', 'Transport', -(42 + index * 15)],
-    ];
-  }).flat(),
-  ['Dec 2011', 'Starbucks', 'Dining', 15.5],
+  ['Dec 12, 2026', 'Bank of America', 'Bank transfer · Completed · Demo', 1250],
+  ['Dec 10, 2026', 'Wells Fargo', 'Incoming transfer · Completed · Demo', 2840],
+  ['Dec 8, 2026', 'Chime', 'Transfer to Chime · Completed · Demo', -425],
+  ['Dec 6, 2026', 'Citizens Bank', 'Bank transfer · Completed · Demo', 980],
+  ['Dec 4, 2026', 'Capital One', 'Bank transfer · Completed · Demo', -320],
+  ['Dec 2, 2026', 'TD Bank', 'Bank transfer · Completed · Demo', 760],
+  ['Nov 29, 2026', 'Discover Bank', 'Bank transfer · Completed · Demo', -215],
+  ['Nov 26, 2026', 'KeyBank', 'Bank transfer · Completed · Demo', 640],
+  ['Nov 23, 2026', 'Regional Bank', 'Bank transfer · Completed · Demo', -180],
+  ['Nov 20, 2026', 'First Citizens Bank', 'Bank transfer · Completed · Demo', 1120],
+  ['Nov 17, 2026', 'PNC Bank', 'Bank transfer · Completed · Demo', -560],
+  ['Nov 14, 2026', 'Chime', 'Transfer to Chime · Completed · Demo', -275],
+  ['Nov 11, 2026', 'Mike', 'Wire transfer to Mike · Completed · Demo', -1500],
+  ['Nov 8, 2026', 'Fifth Third Bank', 'Transfer to Fifth Third Bank · Completed · Demo', -890],
 ];
 const usd = (v: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
@@ -311,7 +298,7 @@ export default function App() {
               <div className="heading">
                 <span>
                   <h2>Recent activity</h2>
-                  <small>Company and merchant activity · sample records</small>
+                  <small>Bank transfers · completed demo entries</small>
                 </span>
                 <button onClick={() => setTab('Statements')}>
                   Statements <ArrowUpRight />
@@ -425,7 +412,7 @@ export default function App() {
             </>}
             {tab === 'Payments & Zelle' && <><div className="zelle-heading"><h2>Payments</h2><span className="zelle-wordmark" aria-label="Zelle-inspired wordmark">Zelle</span></div><p>Zelle-inspired payment experience. No payment is sent from this interface.</p><label>Recipient name, email or phone<input value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="Enter recipient" /></label><label>Amount (USD)<input type="number" min="0.01" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00" /></label><button className="gold" disabled={!recipient || !amount || Number(amount) <= 0} onClick={() => { setNote('Payment request reviewed in this interface preview. No payment was sent.'); setRecipient(''); setAmount(''); }}>Review payment <ArrowUpRight /></button></>}
             {tab === 'Accounts' && <><h2>Your accounts</h2><small className="account-sample-label">SAMPLE ACCOUNT DISPLAY</small><div className="account"><Wallet/><span>Private Checking<small>•••• 4821 · USD</small></span><b>$543,321.00</b></div><div className="account"><Landmark/><span>Private Savings<small>•••• 1906 · USD</small></span><b>$2,000,000.00</b></div></>}
-            {tab === 'Statements' && <><h2>Statements</h2><p>Choose a statement period to preview the statements area.</p><div className="account"><Building2/><span>James · February 2026<small>Sample activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Mike · January 2026<small>Sample activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Wells Fargo · December 2025<small>Sample activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>iTunes Card · November 2025<small>Sample activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Bank of America · October 2025<small>Sample activity · not an actual statement</small></span><b>Preview</b></div><div className="account"><Building2/><span>Molly Electronics · September 2025<small>Sample activity · not an actual statement</small></span><b>Preview</b></div></>}
+            {tab === 'Statements' && <><h2>Statements</h2><p>Transaction history · completed demo entries. No transfers were sent or received.</p>{history.map(t => <div className="account"><Building2/><span>{t[1]}<small>{t[0]} · {t[2]}</small></span><b>{Number(t[3]) > 0 ? '+' : '−'}{usd(Number(t[3]))}</b></div>)}</>}
             {tab === 'Cards' && <><h2>Cards</h2><div className="card-preview"><small>NOBLE CARD</small><h3>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</h3><b>SHARON WAGONER</b></div></>}
           </section>}
           <footer>
