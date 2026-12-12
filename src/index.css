@@ -209,3 +209,10 @@ button{cursor:pointer}
 .notification-popover .notification-item p{display:block;margin:0 0 4px;font-size:10px;line-height:1.5;color:#626875;white-space:normal}
 .notification-item small{display:block;font-size:9px;color:#969ba4}
 .notification-popover>.disclaimer{display:block;margin:12px 0 2px;padding:9px 10px;background:#fff5f6;border-radius:8px;line-height:1.5}
+
+
+/* Keep notification entries in a clear, full-width vertical stack */
+.notification-popover{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.notification-popover-head{flex:0 0 auto}
+.notification-item{display:flex;flex-direction:column;align-items:stretch;flex:0 0 auto;text-align:left}
+.notification-item p{width:100%;overflow-wrap:anywhere}
