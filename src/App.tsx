@@ -74,6 +74,7 @@ export default function App() {
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
+    [authNotice, setAuthNotice] = useState(''),
     [emailInput, setEmailInput] = useState(''),
     [passwordInput, setPasswordInput] = useState(''),
     [tab, setTab] = useState('Overview'),
@@ -177,15 +178,18 @@ export default function App() {
                 <label>Password
                   <input type="password" autoComplete="new-password" required value={passwordInput} onChange={event => setPasswordInput(event.target.value)} placeholder="" />
                 </label>
+                <button type="button" className="forgot-link" onClick={() => setAuthNotice('Password reset is not connected yet. Please continue using your current sign-in details.')}>Forgot password?</button>
                 <button type="submit" disabled={busy || !emailInput || !passwordInput}>{busy ? 'Checking details…' : 'Sign in'} <ArrowUpRight /></button>
               </form>
               <div className="auth-card signup-card">
                 <div className="auth-icon"><Plus /></div>
                 <h3>New to Noble Trust?</h3>
-                <p>Noble Trust brings clarity, care, and confidence to your financial journey. Explore this interface concept; live accounts and banking services are not available.</p>
+                <p>Noble Trust brings clarity, care, and confidence to your financial journey. Create a demo profile when registration becomes available.</p>
+                <button type="button" className="outline-button" onClick={() => setAuthNotice('New account registration is not connected yet. Your existing sign-in remains available.')}>Create Account <ArrowUpRight /></button>
               </div>
             </div>
             {error && <em className="auth-error" role="alert">{error}</em>}
+            {authNotice && <em className="auth-info" role="status">{authNotice}</em>}
             <div className="auth-security">Noble Trust — a more thoughtful way to view your financial life.</div>
           </div>
         </section>
