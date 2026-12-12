@@ -199,3 +199,13 @@ button{cursor:pointer}
 .dashboard-account-links button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:1px solid #edc5ca;border-radius:9px;background:#fff;color:#bd172b;font-size:10px;font-weight:800}
 .dashboard-account-links button svg{width:13px;height:13px}
 @media(max-width:420px){.dashboard-account-links{flex-wrap:wrap}.dashboard-account-links button{flex:1}}
+
+
+/* Clear vertical layout for account notifications */
+.notification-popover{display:block;max-height:min(70vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.notification-popover-head{display:flex;width:100%;padding:2px 0 12px;border-bottom:1px solid #eceef2}
+.notification-item{display:block;width:100%;padding:12px 2px;border-bottom:1px solid #eceef2;line-height:1.45}
+.notification-item b{display:block;font-size:11px;color:#292e38;margin:0 0 4px}
+.notification-popover .notification-item p{display:block;margin:0 0 4px;font-size:10px;line-height:1.5;color:#626875;white-space:normal}
+.notification-item small{display:block;font-size:9px;color:#969ba4}
+.notification-popover>.disclaimer{display:block;margin:12px 0 2px;padding:9px 10px;background:#fff5f6;border-radius:8px;line-height:1.5}
