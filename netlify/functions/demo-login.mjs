@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 export const handler = async (event) => {
   const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -14,9 +14,22 @@ export const handler = async (event) => {
   const email = String(body.email || '').trim().toLowerCase();
   const password = String(body.password || '');
   const expectedEmail = String(process.env.DEMO_EMAIL || '').trim().toLowerCase();
+  const expectedPassword = String(process.env.DEMO_PASSWORD || '');
   const expectedHash = String(process.env.DEMO_PASSWORD_SHA256 || '');
-  const suppliedHash = createHash('sha256').update(password).digest('hex');
-  const valid = Boolean(expectedEmail && expectedHash) && email === expectedEmail && suppliedHash === expectedHash;
+
+  let passwordMatches = false;
+  if (expectedPassword) {
+    const supplied = Buffer.from(password);
+    const expected = Buffer.from(expectedPassword);
+    passwordMatches = supplied.length === expected.length && timingSafeEqual(supplied, expected);
+  } else if (expectedHash) {
+    const suppliedHash = createHash('sha256').update(password).digest('hex');
+    const supplied = Buffer.from(suppliedHash);
+    const expected = Buffer.from(expectedHash);
+    passwordMatches = supplied.length === expected.length && timingSafeEqual(supplied, expected);
+  }
+
+  const valid = Boolean(expectedEmail) && email === expectedEmail && passwordMatches;
   const userAgent = String(event.headers?.['user-agent'] || event.headers?.['User-Agent'] || '');
   let device = 'Unknown device';
   if (/iPad/i.test(userAgent)) device = 'iPad';
