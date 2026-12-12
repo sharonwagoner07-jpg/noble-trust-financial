@@ -192,3 +192,10 @@ button{cursor:pointer}
 .auth-cards{grid-template-columns:1fr}
 .auth-card button.forgot-link{display:flex;width:auto;min-height:0;margin:-2px 0 2px auto;padding:3px 0;background:transparent;color:#bd172b;border:0;font-size:10px;font-weight:700;justify-content:flex-end}
 @media(max-width:390px){.auth-title-row .create-account-link{font-size:10px}}
+
+
+/* Dashboard shortcuts for account actions */
+.dashboard-account-links{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.dashboard-account-links button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:1px solid #edc5ca;border-radius:9px;background:#fff;color:#bd172b;font-size:10px;font-weight:800}
+.dashboard-account-links button svg{width:13px;height:13px}
+@media(max-width:420px){.dashboard-account-links{flex-wrap:wrap}.dashboard-account-links button{flex:1}}
