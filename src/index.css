@@ -183,3 +183,12 @@ button{cursor:pointer}
 /* Sign-in account options */
 .auth-card button.forgot-link{width:auto;min-height:0;margin:0 0 2px auto;padding:3px 0;background:transparent;color:#bd172b;border:0;font-size:10px;font-weight:700;justify-content:flex-end}
 .auth-info{display:block;margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff6e9;border:1px solid #f0dfc3;color:#785a2d;font-size:10px;line-height:1.55}
+
+
+/* Place account creation beside the sign-in heading */
+.auth-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.auth-title-row h2{margin:10px 0 7px}
+.auth-title-row .create-account-link{border:0;background:transparent;color:#bd172b;font-size:11px;font-weight:800;padding:8px 0;white-space:nowrap}
+.auth-cards{grid-template-columns:1fr}
+.auth-card button.forgot-link{display:flex;width:auto;min-height:0;margin:-2px 0 2px auto;padding:3px 0;background:transparent;color:#bd172b;border:0;font-size:10px;font-weight:700;justify-content:flex-end}
+@media(max-width:390px){.auth-title-row .create-account-link{font-size:10px}}
