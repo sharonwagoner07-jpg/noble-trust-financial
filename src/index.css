@@ -216,3 +216,7 @@ button{cursor:pointer}
 .notification-popover-head{flex:0 0 auto}
 .notification-item{display:flex;flex-direction:column;align-items:stretch;flex:0 0 auto;text-align:left}
 .notification-item p{width:100%;overflow-wrap:anywhere}
+
+/* Distinct, illustrative bank identifiers (not official bank logos) */
+.bank-mark{width:38px;height:38px;min-width:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:3px;background:#f1f3f6;color:#303846;font-size:10px;font-weight:900;letter-spacing:-.4px;border:1px solid #e6e9ee;line-height:1;overflow:hidden}.bank-mark-bofa{background:#fff0f1;color:#c7192d;border-bottom:3px solid #1766a8}.bank-mark-wells{background:#fff6df;color:#b21d2a}.bank-mark-chime{background:#e9f8ef;color:#087b48;font-size:9px}.bank-mark-citizens{background:#e9f6ef;color:#087e50}.bank-mark-capital{background:#edf3ff;color:#174a91}.bank-mark-td{background:#e9f7ed;color:#168447}.bank-mark-discover{background:#fff2e6;color:#bd5b17}.bank-mark-key{background:#fff0f0;color:#bd172b}.bank-mark-regional{background:#eef0f3;color:#515967}.bank-mark-first-citizens{background:#edf3fb;color:#24528b}.bank-mark-pnc{background:#fff3e7;color:#b55b18}.bank-mark-fifth-third{background:#eaf5ed;color:#267443}.bank-mark-wire{background:#eef0f3;color:#505967}
+.tx .bank-mark{flex-shrink:0}.account .bank-mark{flex-shrink:0}
