@@ -247,7 +247,7 @@ export default function App() {
                 <div className="notification-item"><b>Security reminder</b><p>Keep your sign-in details private and use a secure device.</p><small>Security</small></div>
                 <div className="notification-item"><b>Transfer services</b><p>Transfer requests are for preview only; no funds can be sent.</p><small>Service notice</small></div>
                 <div className="notification-item"><b>Daily account update</b><p>Your displayed weekday and date refresh automatically. Sample balances stay the same.</p><small>{today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</small></div>
-                <p className="disclaimer">Demonstration notifications only — these are not live bank alerts.</p>
+                
               </div>}
             </div>
             <b>SW</b> Sharon Wagoner
