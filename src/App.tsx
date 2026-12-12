@@ -165,7 +165,7 @@ export default function App() {
           <div className="auth-panel">
             <div className="auth-intro">
               <span className="eyebrow">WELCOME TO NOBLE TRUST</span>
-              <div className="auth-title-row"><h2>Sign in</h2><button type="button" className="create-account-link" onClick={() => setAuthNotice('New account registration is not connected yet. Your existing sign-in remains available.')}>Create an account</button></div>
+              <h2>Sign in</h2>
               <p>Enter your email address and password to continue.</p>
             </div>
             <div className="auth-cards">
