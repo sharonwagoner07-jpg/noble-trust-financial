@@ -262,7 +262,7 @@ export default function App() {
               {notificationOpen && <div className="notification-popover">
                 <div className="notification-popover-head"><b>Account notifications</b><button aria-label="Close notifications" onClick={() => setNotificationOpen(false)}><X /></button></div>
                 <div className="notification-item"><b>Login device</b><p>{loginDevice} · {loginBrowser}</p><small>Detected for this sign-in session</small></div>
-                <div className="notification-item"><b>Account restricted</b><p>Transfers and withdrawals are unavailable in this demonstration.</p><small>Account status</small></div>
+                <div className="notification-item"><b>Account restricted</b><p>Transfers and withdrawals are restricted.</p><small>Account status</small></div>
                 <div className="notification-item"><b>Security reminder</b><p>Keep your sign-in details private and use a secure device.</p><small>Security</small></div>
                 <div className="notification-item"><b>Transfer services</b><p>This account is restricted. Transfers are not allowed.</p><small>Service notice</small></div>
                 <div className="notification-item"><b>Daily account update</b><p>Your displayed weekday and date refresh automatically. Sample balances stay the same.</p><small>{today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</small></div>
@@ -432,7 +432,7 @@ export default function App() {
             </>}
             {tab === 'Payments & Zelle' && <><div className="zelle-heading"><h2>Payments</h2><span className="zelle-wordmark" aria-label="Zelle-inspired wordmark">Zelle</span></div><p>Zelle-inspired payment experience. No payment is sent from this interface.</p><label>Recipient name, email or phone<input value={recipient} onChange={e => setRecipient(e.target.value)} placeholder="Enter recipient" /></label><label>Amount (USD)<input type="number" min="0.01" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00" /></label><button className="gold" disabled={!recipient || !amount || Number(amount) <= 0} onClick={() => { setNote('Payment request reviewed in this interface preview. No payment was sent.'); setRecipient(''); setAmount(''); }}>Review payment <ArrowUpRight /></button></>}
             {tab === 'Accounts' && <><h2>Your accounts</h2><small className="account-sample-label">SAMPLE ACCOUNT DISPLAY</small><div className="account"><Wallet/><span>Private Checking<small>•••• 4821 · USD</small></span><b>$543,321.00</b></div><div className="account"><Landmark/><span>Private Savings<small>•••• 1906 · USD</small></span><b>$2,000,000.00</b></div></>}
-            {tab === 'Statements' && <><h2>Statements</h2><p>Transaction history · Sent or received.</p>{history.map(t => <div className="account"><BankMark name={String(t[1])}/><span>{t[1]}<small>{t[0]} · {t[2]}</small></span><b>{Number(t[3]) > 0 ? '+' : '−'}{usd(Number(t[3]))}</b></div>)}</>}
+            {tab === 'Statements' && <><h2>Statements</h2><p>Transaction history · Sent, transferred, or received.</p>{history.map(t => <div className="account"><BankMark name={String(t[1])}/><span>{t[1]}<small>{t[0]} · {t[2]}</small></span><b>{Number(t[3]) > 0 ? '+' : '−'}{usd(Number(t[3]))}</b></div>)}</>}
             {tab === 'Cards' && <><h2>Cards</h2><div className="card-preview"><small>NOBLE CARD</small><h3>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</h3><b>SHARON WAGONER</b></div></>}
           </section>}
           <footer>
