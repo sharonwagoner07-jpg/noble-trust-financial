@@ -298,7 +298,7 @@ export default function App() {
               <div className="heading">
                 <span>
                   <h2>Recent activity</h2>
-                  <small>Bank transfers · completed demo entries</small>
+                  <small>Bank transfer · Completed</small>
                 </span>
                 <button onClick={() => setTab('Statements')}>
                   Statements <ArrowUpRight />
